@@ -2,5 +2,5 @@ name: astrbot_plugin_oyasumi_lite
 display_name: 作息小助手 Lite (Oyasumi Lite)
 desc: 精简优化版早安/晚安作息追踪插件，彻底修复时区问题（自动跟随 AstrBot 时区配置），移除冗余 WebUI，支持自定义正则、统计看板、会话修正/删除与 LLM 个性化分析。
 version: v1.0.0
-author: "0x1BF52"
+author: x1BF52
 repo: https://github.com/x1BF52/astrbot_plugin_oyasumi_lite
