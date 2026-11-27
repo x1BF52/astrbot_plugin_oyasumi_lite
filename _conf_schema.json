@@ -1,0 +1,177 @@
+{
+  "enabled": {
+    "type": "bool",
+    "description": "是否启用插件",
+    "default": true
+  },
+  "timezone": {
+    "type": "string",
+    "description": "插件时区（默认 auto 自动读取 AstrBot 全局时区）",
+    "default": "auto",
+    "hint": "填 auto 自动跟随 AstrBot 设置；也可手动填 Asia/Shanghai、Asia/Tokyo、UTC+8 等"
+  },
+  "reply_mode": {
+    "type": "string",
+    "description": "早晚安事件回复模式",
+    "default": "static",
+    "options": [
+      "static",
+      "llm"
+    ],
+    "labels": [
+      "固定模板回复",
+      "大模型生成回复"
+    ],
+    "hint": "仅影响早安/晚安事件回复；/作息 分析 始终使用大模型"
+  },
+  "good_morning_patterns_text": {
+    "type": "string",
+    "description": "早安正则规则（每行一条）",
+    "default": "^(早安|早上好|早呀|我醒了|起床了).*$",
+    "hint": "支持 Python 正则表达式，多条规则请换行"
+  },
+  "good_night_patterns_text": {
+    "type": "string",
+    "description": "晚安正则规则（每行一条）",
+    "default": "^(晚安|睡觉了|我要睡了|睡了|去睡了).*$",
+    "hint": "支持 Python 正则表达式，多条规则请换行"
+  },
+  "ignore_case": {
+    "type": "bool",
+    "description": "正则匹配忽略大小写",
+    "default": true
+  },
+  "normalize_width": {
+    "type": "bool",
+    "description": "匹配前执行全角半角归一化",
+    "default": true
+  },
+  "morning_static_reply": {
+    "type": "string",
+    "description": "早安固定回复模板",
+    "default": "早安呀，{user_name}！你这次睡了 {duration_human}（{sleep_time_short} ~ {wake_time_short}），今天也要元气满满哦~"
+  },
+  "night_static_reply": {
+    "type": "string",
+    "description": "晚安固定回复模板",
+    "default": "晚安啦，{user_name}！已为你记下入睡时间 {sleep_time_short}，祝好梦~"
+  },
+  "orphan_morning_reply": {
+    "type": "string",
+    "description": "孤立早安（无可闭合晚安）回复模板",
+    "default": "早安，{user_name}！没有找到对应的晚安记录，可用 /作息 会话 查看或 /作息 修正 补录。"
+  },
+  "duplicate_night_reply": {
+    "type": "string",
+    "description": "重复晚安回复模板",
+    "default": "你已有进行中的睡眠记录（入睡时间 {sleep_time_short}），已按当前策略处理。"
+  },
+  "llm_provider_id": {
+    "_special": "select_provider",
+    "type": "string",
+    "description": "早晚安回复模型提供商 ID（可留空）",
+    "default": "",
+    "hint": "留空时自动跟随当前会话模型，获取不到时回退到第一个可用模型"
+  },
+  "llm_analysis_provider_id": {
+    "_special": "select_provider",
+    "type": "string",
+    "description": "作息分析模型提供商 ID（可留空）",
+    "default": "",
+    "hint": "用于 /作息 分析；留空时依次回退到回复模型、当前会话模型"
+  },
+  "llm_fallback_to_static": {
+    "type": "bool",
+    "description": "大模型回复失败时自动回退固定模板",
+    "default": true
+  },
+  "llm_temperature": {
+    "type": "float",
+    "description": "大模型温度参数",
+    "default": 0.5
+  },
+  "llm_max_tokens": {
+    "type": "int",
+    "description": "大模型最大输出 Token 数",
+    "default": 400
+  },
+  "llm_timeout_sec": {
+    "type": "int",
+    "description": "大模型请求超时时间（秒）",
+    "default": 20
+  },
+  "llm_prompt_morning": {
+    "type": "string",
+    "description": "早安 LLM 提示词",
+    "default": "你是温柔贴心的作息小助手。请根据用户的早安记录回复 1-2 句，50 字以内，不要分点或换行，给出温暖问候和 1 条轻量建议。"
+  },
+  "llm_prompt_night": {
+    "type": "string",
+    "description": "晚安 LLM 提示词",
+    "default": "你是温柔贴心的作息小助手。请根据用户的晚安记录回复 1-2 句，50 字以内，不要分点或换行，给出晚安问候和 1 条助眠建议。"
+  },
+  "llm_prompt_analysis": {
+    "type": "string",
+    "description": "作息分析 LLM 提示词",
+    "default": "你是友好专业的作息观察员。请结合当前会话人格（如有），基于睡眠统计数据输出简明清晰的中文分析，包含：1) 整体概览 2) 规律与问题点评 3) 3 条可执行的改善建议。"
+  },
+  "day_boundary_hour": {
+    "type": "int",
+    "description": "统计日界线小时（0-12）",
+    "default": 6,
+    "hint": "凌晨该小时前的入睡记录归入前一天统计（例如设为 6，则凌晨 2 点入睡算作前一晚）"
+  },
+  "duplicate_night_policy": {
+    "type": "string",
+    "description": "重复晚安处理策略",
+    "default": "update_open",
+    "options": [
+      "ignore",
+      "update_open",
+      "create_new"
+    ],
+    "labels": [
+      "忽略重复晚安",
+      "更新当前进行中会话的入睡时间",
+      "新建一条进行中会话"
+    ]
+  },
+  "orphan_morning_policy": {
+    "type": "string",
+    "description": "孤立早安处理策略",
+    "default": "warn_only",
+    "options": [
+      "warn_only",
+      "create_closed_session"
+    ],
+    "labels": [
+      "仅提示未找到可闭合晚安记录",
+      "自动按默认时长补全一条闭合会话"
+    ]
+  },
+  "auto_fill_default_hours": {
+    "type": "int",
+    "description": "自动补全会话默认睡眠时长（小时）",
+    "default": 8
+  },
+  "max_open_session_hours": {
+    "type": "int",
+    "description": "进行中会话最大有效时长（小时，超时自动废弃）",
+    "default": 20
+  },
+  "include_auto_fill_in_stats": {
+    "type": "bool",
+    "description": "统计时是否包含自动补全会话",
+    "default": true
+  },
+  "allow_user_edit_self": {
+    "type": "bool",
+    "description": "是否允许普通用户修正/删除自己的会话",
+    "default": true
+  },
+  "admin_only_global_query": {
+    "type": "bool",
+    "description": "是否仅管理员可查询他人作息数据",
+    "default": true
+  }
+}
